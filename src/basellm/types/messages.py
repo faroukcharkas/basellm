@@ -1,6 +1,6 @@
 from pydantic import BaseModel
-from llms.types.enums import Role
-from llms.types.parts import TextPart, ImagePart, FilePart, ReasoningPart, ToolCallPart, ToolResultPart
+from basellm.types.enums import Role
+from basellm.types.parts import TextPart, ImagePart, FilePart, ReasoningPart, ToolCallPart, ToolResultPart
 
 
 class ModelMessage(BaseModel):

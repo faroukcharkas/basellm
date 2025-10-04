@@ -1,8 +1,8 @@
-from openai import OpenAI
-from anthropic import Anthropic
-from llms.types.messages import ModelMessage
-from llms.types.results import GenerateTextResult
-from llms.utilities.casting import (
+from openai import AsyncOpenAI
+from anthropic import AsyncAnthropic
+from basellm.types.messages import ModelMessage
+from basellm.types.results import GenerateTextResult
+from basellm.utilities.casting import (
     cast_message_to_openai,
     cast_openai_response_to_parts,
     cast_message_to_anthropic,
@@ -11,8 +11,8 @@ from llms.utilities.casting import (
 )
 
 
-def handle_openai_generate_text(
-    openai_client: OpenAI, 
+async def handle_openai_generate_text(
+    openai_client: AsyncOpenAI, 
     model_name: str, 
     messages: list[ModelMessage]
 ) -> GenerateTextResult:
@@ -21,7 +21,7 @@ def handle_openai_generate_text(
     calling the API, and converting the response back to internal Parts.
     
     Args:
-        openai_client: The OpenAI client instance
+        openai_client: The OpenAI async client instance
         model_name: The name of the OpenAI model to use
         messages: List of internal ModelMessage objects
         
@@ -32,7 +32,7 @@ def handle_openai_generate_text(
     openai_messages = [cast_message_to_openai(msg) for msg in messages]
     
     # Call OpenAI chat completions API
-    response = openai_client.chat.completions.create(
+    response = await openai_client.chat.completions.create(
         model=model_name,
         messages=openai_messages
     )
@@ -45,8 +45,9 @@ def handle_openai_generate_text(
     
     return GenerateTextResult(text=text, parts=parts)
 
-def handle_anthropic_generate_text(
-    anthropic_client: Anthropic,
+
+async def handle_anthropic_generate_text(
+    anthropic_client: AsyncAnthropic,
     model_name: str,
     messages: list[ModelMessage]
 ) -> GenerateTextResult:
@@ -55,7 +56,7 @@ def handle_anthropic_generate_text(
     calling the API, and converting the response back to internal Parts.
     
     Args:
-        anthropic_client: The Anthropic client instance
+        anthropic_client: The Anthropic async client instance
         model_name: The name of the Anthropic model to use
         messages: List of internal ModelMessage objects
         
@@ -81,46 +82,10 @@ def handle_anthropic_generate_text(
         api_params["system"] = system_messages[0].content
     
     # Call Anthropic messages API
-    response = anthropic_client.messages.create(**api_params)
+    response = await anthropic_client.messages.create(**api_params)
     
     # Convert Anthropic response to internal Parts format
     parts = cast_anthropic_response_to_parts(response)
-    
-    # Convert parts to text for backward compatibility
-    text = cast_parts_to_text(parts)
-    
-    return GenerateTextResult(text=text, parts=parts)
-
-def handle_fireworks_generate_text(
-    fireworks_client: OpenAI,
-    model_name: str,
-    messages: list[ModelMessage]
-) -> GenerateTextResult:
-    """
-    Handle Fireworks text generation by converting internal messages to OpenAI format,
-    calling the Fireworks API (which is OpenAI-compatible), and converting the response 
-    back to internal Parts.
-    
-    Args:
-        fireworks_client: The OpenAI client instance configured for Fireworks API
-        model_name: The name of the Fireworks model to use
-        messages: List of internal ModelMessage objects
-        
-    Returns:
-        GenerateTextResult containing both the text response and structured parts
-    """
-    # Convert internal ModelMessage format to OpenAI format
-    # Fireworks uses OpenAI-compatible API format
-    openai_messages = [cast_message_to_openai(msg) for msg in messages]
-    
-    # Call Fireworks chat completions API (OpenAI-compatible)
-    response = fireworks_client.chat.completions.create(
-        model="accounts/fireworks/models/" + model_name,
-        messages=openai_messages
-    )
-    
-    # Convert response to internal Parts format
-    parts = cast_openai_response_to_parts(response)
     
     # Convert parts to text for backward compatibility
     text = cast_parts_to_text(parts)

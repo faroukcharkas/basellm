@@ -1,10 +1,10 @@
 from openai import OpenAI
 from anthropic import Anthropic
-from llms.types.messages import ModelMessage
-from llms.types.results import GenerateTextResult
-from llms.models import MODEL_MAP
-from llms.types.enums import Provider
-from llms._sync.handlers import handle_openai_generate_text, handle_anthropic_generate_text, handle_fireworks_generate_text
+from basellm.types.messages import ModelMessage
+from basellm.types.results import GenerateTextResult
+from basellm.models import MODEL_MAP
+from basellm.types.enums import Provider
+from basellm._sync.handlers import handle_openai_generate_text, handle_anthropic_generate_text, handle_fireworks_generate_text
 
 class SyncLLM():
     openai_client: OpenAI

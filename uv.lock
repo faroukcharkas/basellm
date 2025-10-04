@@ -197,7 +197,7 @@ wheels = [
 ]
 
 [[package]]
-name = "llms"
+name = "basellm"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

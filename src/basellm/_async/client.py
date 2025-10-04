@@ -1,10 +1,10 @@
 from openai import AsyncOpenAI
 from anthropic import AsyncAnthropic
-from llms.types.messages import ModelMessage
-from llms.types.results import GenerateTextResult
-from llms.models import MODEL_MAP
-from llms.types.enums import Provider
-from llms._async.handlers import handle_openai_generate_text
+from basellm.types.messages import ModelMessage
+from basellm.types.results import GenerateTextResult
+from basellm.models import MODEL_MAP
+from basellm.types.enums import Provider
+from basellm._async.handlers import handle_openai_generate_text
 
 class AsyncLLM():
     openai_client: AsyncOpenAI

@@ -1,4 +1,4 @@
-from llms.types.enums import Provider
+from basellm.types.enums import Provider
 
 MODEL_MAP: dict[str, str] = {
     "gpt-4o": Provider.OPENAI,

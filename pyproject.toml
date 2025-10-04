@@ -1,5 +1,5 @@
 [project]
-name = "llms"
+name = "basellm"
 version = "0.1.0"
 description = "One client to rule them all"
 readme = "README.md"

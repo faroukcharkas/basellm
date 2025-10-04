@@ -1,10 +1,10 @@
 from typing import Any
-from llms.types.messages import ModelMessage, SystemModelMessage, UserModelMessage, AssistantModelMessage
-from llms.types.parts import (
+from basellm.types.messages import ModelMessage, SystemModelMessage, UserModelMessage, AssistantModelMessage
+from basellm.types.parts import (
     TextPart, ImagePart, FilePart, ReasoningPart, ToolCallPart, ToolResultPart,
     ContentPart, PartType
 )
-from llms.types.enums import Role
+from basellm.types.enums import Role
 
 
 def cast_part_to_openai_content(part: ContentPart) -> dict[str, Any]:

@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from llms.types.parts import ContentPart
+from basellm.types.parts import ContentPart
 
 
 class GenerateTextResult(BaseModel):
